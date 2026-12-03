@@ -1,31 +1,20 @@
-# 🕵️‍♂️ Jeu du pendu en Java
-Ce projet Java propose un petit jeu en console où le joueur doit deviner un mot mystère, lettre par lettre, avec un nombre limité d’essais (10 par défaut)
----
-### 📁 Méthodes clés :
-- **randomizer()** : sélectionne un mot aléatoire dans une liste donnée
-- **hidingWordFromUser()** : masque le mot à trouver avec des underscore '_ _ _ _'
-- **displayHidenWord()** : affichage du mot masqué
-- **updatingHiddenWord()** : sert à révèler les lettres déja trouvées
--  **winCondition()** : vérifie si le mot est entièrement découvert
----
-### 🎮 Fonctionnement du jeu
-1. Un mot est choisi aléatoirement parmi une liste prédéfinie
-2. Le mot est affiché sous forme masquée (_ _ _ _ _)
-3. Le joueur propose une lettre à chaque tour
-4. Si la lettre est correcte, elle est révélée dans le mot
-5. Si elle est incorrecte, le nombre d’essais restants diminue
-6. Le joueur gagne s’il découvre le mot avant d’avoir épuisé ses 10 essais
----
-### 🚀 Pour exécuter le projet
-1. Compiler le fichier:
+# Jeu du pendu en Java
 
-           javac Main.java
-2. Lancer le programme:
+Jeu en console : devinez lettre par lettre un mot choisi dans une liste, avec dix erreurs autorisées.
 
-          java fr.ex.tp3.Main
----
-### 📦 Dépendances
-Ce projet utilise uniquement les bibliothèques standards de Java :
-- **java.util.*** pour les collections et le générateur aléatoire
-- **java.util.Scanner** pour la saisie utilisateur
-   
+## Lancer le jeu
+
+Avec un JDK, depuis la racine du dépôt :
+
+```bash
+javac -encoding UTF-8 -d out src/fr/ex/tp3/Main.java
+java -cp out fr.ex.tp3.Main
+```
+
+## Règles
+
+- Saisissez une lettre à la fois. Une lettre correcte révèle toutes ses occurrences.
+- Une nouvelle lettre absente du mot retire un essai. Une saisie invalide ou une lettre déjà proposée ne retire pas d’essai.
+- Vous gagnez si toutes les lettres sont révélées avant la dernière erreur. En cas de défaite, le programme affiche le mot.
+
+Le jeu tient dans [`Main.java`](src/fr/ex/tp3/Main.java) et utilise uniquement la bibliothèque standard Java.
